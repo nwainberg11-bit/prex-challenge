@@ -652,6 +652,162 @@
       max-width: 1200px;
       margin: 0 auto;
     }
+
+    /* ── ACORDEÓN DE HIPÓTESIS ── */
+    .accordion { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .acc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .acc-item.open { border-color: var(--slate); }
+
+    .acc-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      gap: 1rem;
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .acc-badge {
+      width: 36px; height: 36px;
+      min-width: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .acc-item:nth-child(1) .acc-badge { background: rgba(123,47,190,0.25); color: #C084FC; }
+    .acc-item:nth-child(2) .acc-badge { background: rgba(155,89,217,0.25); color: #D8B4FE; }
+    .acc-item:nth-child(3) .acc-badge { background: rgba(168,85,247,0.25); color: #E9D5FF; }
+    .acc-item:nth-child(4) .acc-badge { background: rgba(192,132,252,0.25); color: #F5D0FE; }
+    .acc-item:nth-child(5) .acc-badge { background: rgba(217,70,239,0.25); color: #FAE8FF; }
+    .acc-item:nth-child(6) .acc-badge { background: rgba(240,171,252,0.2); color: #FEF3FF; }
+
+    .acc-meta { display: flex; flex-direction: column; gap: 2px; }
+
+    .acc-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .acc-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .acc-arrow {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); color: #C084FC; }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .acc-item.open .acc-body { max-height: 2000px; }
+
+    .acc-inner {
+      padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .acc-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      padding: 1rem 0 0.75rem;
+    }
+
+    .acc-supuesto {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+    .acc-supuesto strong {
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .aq-blocks { display: flex; flex-direction: column; gap: 1rem; }
+
+    .aq-block {
+      background: var(--navy-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .aq-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .aq-label.inv { color: #C084FC; background: rgba(123,47,190,0.1); }
+    .aq-label.ent { color: #A78BCA; background: rgba(100,74,143,0.12); }
+    .aq-label.enc { color: #9CA3AF; background: rgba(75,85,99,0.15); }
+
+    .aq-list { list-style: none; }
+
+    .aq-list li {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .aq-list li:last-child { border-bottom: none; }
+    .aq-list li::before {
+      content: '·';
+      color: var(--text-dim);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
   </style>
 </head>
 <body>
@@ -665,7 +821,6 @@
     <ul class="nav-links">
       <li><a href="#hipotesis">Hipótesis</a></li>
       <li><a href="#plan">Plan</a></li>
-      <li><a href="#preguntas">Preguntas</a></li>
       <li><a href="#cronograma">Cronograma</a></li>
       <li><a href="#outputs">Outputs</a></li>
     </ul>
@@ -704,50 +859,285 @@
 
   <hr class="divider" />
 
-  <!-- HIPÓTESIS -->
+  <!-- HIPÓTESIS + PREGUNTAS UNIFICADAS -->
   <section id="hipotesis">
     <div class="section-label">Punto de partida</div>
     <h2 class="section-title">Hipótesis de investigación</h2>
     <p class="section-desc">
-      Seis hipótesis iniciales que buscan explicar la baja adopción de PDS. Cada una será validada o descartada con datos y usuarios.
+      Cada hipótesis agrupa su descripción, supuesto a validar, preguntas de investigación, preguntas de entrevista y preguntas de encuesta. Hacé clic para expandir.
     </p>
-    <div class="hypothesis-grid">
-      <div class="h-card">
-        <div class="h-num">H1 · Awareness</div>
-        <div class="h-title">Baja visibilidad y recordación</div>
-        <p class="h-desc">Los usuarios podrían no conocer la existencia de PDS dentro de PREX, o no tenerla presente al momento de pagar cuentas. PREX está fuertemente asociada a transferencias, cambio de moneda y viajes.</p>
-        <div class="h-supuesto"><strong>Supuesto a validar</strong>La baja adopción responde a un problema de awareness y recordación de la funcionalidad.</div>
+    <div class="accordion">
+
+      <!-- H1 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-badge">H1</div>
+            <div class="acc-meta">
+              <span class="acc-tag">Awareness</span>
+              <span class="acc-title">Baja visibilidad y recordación</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p class="acc-desc">Los usuarios podrían no conocer la existencia de PDS dentro de PREX, o no tenerla presente al momento de pagar cuentas. PREX está fuertemente asociada a transferencias, cambio de moneda y viajes, lo que puede dejar a PDS fuera del mapa mental del usuario.</p>
+            <div class="acc-supuesto"><strong>Supuesto a validar</strong>La baja adopción responde a un problema de awareness y recordación de la funcionalidad.</div>
+            <div class="aq-blocks">
+              <div class="aq-block">
+                <div class="aq-label inv">🔍 Investigación</div>
+                <ul class="aq-list">
+                  <li>¿Los usuarios conocen la funcionalidad de Pago de Servicios dentro de PREX?</li>
+                  <li>¿Cómo se enteraron de su existencia?</li>
+                  <li>¿En qué momentos recuerdan o consideran usar PREX para pagar servicios?</li>
+                  <li>¿Con qué funcionalidades asocian principalmente a PREX hoy?</li>
+                  <li>¿PDS aparece dentro del mapa mental del usuario cuando piensa en pagar cuentas?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label ent">💬 Entrevista</div>
+                <ul class="aq-list">
+                  <li>¿Para qué usás PREX principalmente?</li>
+                  <li>¿Sabías que podés pagar servicios desde PREX?</li>
+                  <li>¿En qué momento considerarías usar PREX para pagar una cuenta?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label enc">📊 Encuesta</div>
+                <ul class="aq-list">
+                  <li>¿Sabías que PREX permite pagar servicios desde la app? <em>(Sí / No / No estoy seguro/a)</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="h-card">
-        <div class="h-num">H2 · Propuesta de valor</div>
-        <div class="h-title">Ausencia de diferencial claro</div>
-        <p class="h-desc">Los usuarios podrían no percibir un beneficio diferencial frente a alternativas ya instaladas como bancos, débito automático, Abitab o RedPagos. Sin valor claro, no hay razón para cambiar el hábito.</p>
-        <div class="h-supuesto"><strong>Supuesto a validar</strong>Los usuarios conocen la funcionalidad, pero no encuentran razones suficientemente relevantes para adoptarla.</div>
+
+      <!-- H2 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-badge">H2</div>
+            <div class="acc-meta">
+              <span class="acc-tag">Propuesta de valor</span>
+              <span class="acc-title">Ausencia de diferencial claro</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p class="acc-desc">Los usuarios podrían no percibir un beneficio diferencial frente a alternativas ya instaladas como bancos, débito automático, Abitab o RedPagos. Sin valor claro y tangible, es poco probable que modifiquen un hábito ya consolidado.</p>
+            <div class="acc-supuesto"><strong>Supuesto a validar</strong>Los usuarios conocen la funcionalidad, pero no encuentran razones suficientemente relevantes para adoptarla.</div>
+            <div class="aq-blocks">
+              <div class="aq-block">
+                <div class="aq-label inv">🔍 Investigación</div>
+                <ul class="aq-list">
+                  <li>¿Qué beneficio esperan los usuarios al pagar servicios desde una app financiera?</li>
+                  <li>¿Qué tendría que ofrecer PREX para que el usuario elija pagar servicios desde la app?</li>
+                  <li>¿Los usuarios perciben algún diferencial frente a bancos, débito automático, Abitab o RedPagos?</li>
+                  <li>¿Qué valoran más: rapidez, facilidad, recordatorios, beneficios, historial, seguridad o control?</li>
+                  <li>¿La propuesta actual de PDS resulta clara, relevante y suficientemente atractiva?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label ent">💬 Entrevista</div>
+                <ul class="aq-list">
+                  <li>¿Qué tendría que ofrecerte PREX para que lo uses para pagar servicios?</li>
+                  <li>¿Qué beneficio valorarías más: rapidez, recordatorios, historial, descuentos, cashback, facilidad o seguridad?</li>
+                  <li>¿Qué haría que pagar servicios desde PREX sea mejor que hacerlo como lo hacés hoy?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label enc">📊 Encuesta</div>
+                <ul class="aq-list">
+                  <li>¿Por qué no usás PREX para pagar servicios? <em>(No sabía / Ya uso otro canal / No veo beneficio / No me da confianza / No sé cómo funciona / Otro)</em></li>
+                  <li>¿Qué te motivaría a probar Pago de Servicios en PREX? <em>(Cashback / Recordatorios / Historial / Confirmación clara / Menos pasos / Mayor visibilidad / Nada)</em></li>
+                  <li>En una escala del 1 al 5, ¿qué tan dispuesto/a estarías a pagar tus servicios desde PREX?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="h-card">
-        <div class="h-num">H3 · Hábito</div>
-        <div class="h-title">Canales ya consolidados</div>
-        <p class="h-desc">El pago de servicios es una rutina recurrente y automatizada. Muchos usuarios tienen sus pagos resueltos y cambiar ese comportamiento tiene un costo alto, independientemente de la experiencia en PREX.</p>
-        <div class="h-supuesto"><strong>Supuesto a validar</strong>La baja adopción responde a hábitos consolidados fuera del ecosistema PREX.</div>
+
+      <!-- H3 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-badge">H3</div>
+            <div class="acc-meta">
+              <span class="acc-tag">Hábito</span>
+              <span class="acc-title">Canales ya consolidados</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p class="acc-desc">El pago de servicios es una rutina recurrente y automatizada. Muchos usuarios tienen sus pagos resueltos mediante débito automático, homebanking o plataformas integradas. El problema podría no estar en PREX sino en el costo de cambiar un comportamiento ya instalado.</p>
+            <div class="acc-supuesto"><strong>Supuesto a validar</strong>La baja adopción responde a hábitos consolidados fuera del ecosistema PREX.</div>
+            <div class="aq-blocks">
+              <div class="aq-block">
+                <div class="aq-label inv">🔍 Investigación</div>
+                <ul class="aq-list">
+                  <li>¿Dónde pagan actualmente sus servicios los usuarios?</li>
+                  <li>¿Por qué usan esos canales?</li>
+                  <li>¿Qué servicios pagan de forma manual y cuáles tienen automatizados?</li>
+                  <li>¿Qué tendría que pasar para que cambien su canal habitual de pago?</li>
+                  <li>¿Existen momentos específicos del mes donde están más predispuestos a pagar servicios?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label ent">💬 Entrevista</div>
+                <ul class="aq-list">
+                  <li>¿Cómo pagás tus servicios actualmente?</li>
+                  <li>¿Qué servicios pagás todos los meses?</li>
+                  <li>¿Tenés pagos automatizados o los hacés manualmente?</li>
+                  <li>¿Por qué usás ese canal?</li>
+                  <li>¿Qué tendría que pasar para que cambies tu forma actual de pagar?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label enc">📊 Encuesta</div>
+                <ul class="aq-list">
+                  <li>¿Dónde pagás actualmente tus servicios? <em>(Banco / Débito automático / Abitab / RedPagos / Otra app / PREX / Otro)</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="h-card">
-        <div class="h-num">H4 · UX</div>
-        <div class="h-title">Fricción en el descubrimiento</div>
-        <p class="h-desc">La funcionalidad podría existir pero no ser fácilmente descubrible dentro de la app, o presentar fricciones en navegación, comprensión o configuración inicial que impacten en la adopción temprana.</p>
-        <div class="h-supuesto"><strong>Supuesto a validar</strong>Existen fricciones de UX que dificultan el descubrimiento o uso inicial de PDS.</div>
+
+      <!-- H4 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-badge">H4</div>
+            <div class="acc-meta">
+              <span class="acc-tag">UX</span>
+              <span class="acc-title">Fricción en el descubrimiento</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p class="acc-desc">La funcionalidad podría existir pero no ser fácilmente descubrible dentro de la app, o presentar fricciones en navegación, comprensión o configuración inicial. Pequeñas dificultades en el flujo pueden impactar negativamente en la adopción temprana.</p>
+            <div class="acc-supuesto"><strong>Supuesto a validar</strong>Existen fricciones de UX que dificultan el descubrimiento o uso inicial de PDS.</div>
+            <div class="aq-blocks">
+              <div class="aq-block">
+                <div class="aq-label inv">🔍 Investigación</div>
+                <ul class="aq-list">
+                  <li>¿Los usuarios encuentran fácilmente la funcionalidad dentro de la app?</li>
+                  <li>¿El acceso a PDS resulta visible y comprensible?</li>
+                  <li>¿Qué entienden los usuarios al ver la funcionalidad por primera vez?</li>
+                  <li>¿Hay fricciones en el flujo de búsqueda, selección, pago o confirmación?</li>
+                  <li>¿En qué paso abandonan o dudan?</li>
+                  <li>¿La comunicación dentro del flujo es clara y genera seguridad?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label ent">💬 Test de usabilidad — tareas sugeridas</div>
+                <ul class="aq-list">
+                  <li>Encontrar dónde se paga un servicio dentro de PREX.</li>
+                  <li>Buscar un servicio específico dentro del flujo.</li>
+                  <li>Simular el pago de una factura de principio a fin.</li>
+                  <li>Interpretar la confirmación del pago.</li>
+                  <li>Explicar qué pasaría después de pagar.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="h-card">
-        <div class="h-num">H5 · Confianza</div>
-        <div class="h-title">Barreras emocionales</div>
-        <p class="h-desc">Los pagos de servicios involucran obligaciones con consecuencias reales. Los usuarios podrían dudar sobre confirmación, errores, demoras, seguridad o temor a olvidos y fallas operativas.</p>
-        <div class="h-supuesto"><strong>Supuesto a validar</strong>Existen barreras emocionales y de confianza que limitan la adopción.</div>
+
+      <!-- H5 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-badge">H5</div>
+            <div class="acc-meta">
+              <span class="acc-tag">Confianza</span>
+              <span class="acc-title">Barreras emocionales</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p class="acc-desc">Los pagos de servicios involucran dinero y cumplimiento de obligaciones reales. Los usuarios podrían tener dudas sobre confirmación del pago, errores, demoras, percepción de seguridad o temor a olvidos y fallas operativas.</p>
+            <div class="acc-supuesto"><strong>Supuesto a validar</strong>Existen barreras emocionales y de confianza que limitan la adopción.</div>
+            <div class="aq-blocks">
+              <div class="aq-block">
+                <div class="aq-label inv">🔍 Investigación</div>
+                <ul class="aq-list">
+                  <li>¿Qué nivel de confianza tienen los usuarios para pagar servicios desde PREX?</li>
+                  <li>¿Qué dudas o miedos aparecen al momento de pagar una cuenta?</li>
+                  <li>¿Qué tipo de confirmación necesitan para sentirse tranquilos?</li>
+                  <li>¿Les preocupa que el pago no se procese, se demore o no quede registrado?</li>
+                  <li>¿Qué elementos de la experiencia aumentan o reducen la sensación de control?</li>
+                  <li>¿Qué rol juega el soporte o la posibilidad de reclamar ante un problema?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label ent">💬 Entrevista</div>
+                <ul class="aq-list">
+                  <li>¿Qué necesitás ver para sentirte tranquilo al pagar un servicio desde una app?</li>
+                  <li>¿Qué dudas te aparecerían antes de pagar?</li>
+                  <li>¿Qué tipo de confirmación esperarías recibir?</li>
+                  <li>¿Qué harías si el pago no aparece como procesado?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="h-card">
-        <div class="h-num">H6 · Segmento</div>
-        <div class="h-title">Oportunidad limitada por perfil</div>
-        <p class="h-desc">No todos los usuarios activos de PREX tienen necesidad real de PDS. Usuarios jóvenes, personas que no gestionan cuentas del hogar o perfiles con menor autonomía financiera podrían no ser el target correcto.</p>
-        <div class="h-supuesto"><strong>Supuesto a validar</strong>La baja adopción está influenciada por diferencias entre segmentos y no representa un problema transversal.</div>
+
+      <!-- H6 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-badge">H6</div>
+            <div class="acc-meta">
+              <span class="acc-tag">Segmento</span>
+              <span class="acc-title">Oportunidad limitada por perfil</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p class="acc-desc">No todos los usuarios activos de PREX tienen necesidad real de PDS. Usuarios jóvenes, personas que no gestionan cuentas del hogar o perfiles con menor autonomía financiera podrían no ser el target correcto. El objetivo de adopción podría requerir una mirada segmentada.</p>
+            <div class="acc-supuesto"><strong>Supuesto a validar</strong>La baja adopción está influenciada por diferencias entre segmentos y no representa un problema transversal.</div>
+            <div class="aq-blocks">
+              <div class="aq-block">
+                <div class="aq-label inv">🔍 Investigación</div>
+                <ul class="aq-list">
+                  <li>¿Qué perfiles de usuarios tienen mayor necesidad o predisposición a pagar servicios desde PREX?</li>
+                  <li>¿Qué segmentos probablemente no tengan necesidad real de usar PDS?</li>
+                  <li>¿Existen diferencias por edad, frecuencia de uso, saldo promedio, uso de tarjeta o cambio de moneda?</li>
+                  <li>¿Los usuarios que ya usan intensivamente PREX tienen más probabilidad de adoptar PDS?</li>
+                  <li>¿El objetivo de adopción debería trabajarse sobre todos los MAUs o sobre segmentos con mayor oportunidad?</li>
+                  <li>¿Qué momento sería más adecuado para comunicar o activar PDS?</li>
+                  <li>¿Qué trigger podría incentivar el primer uso?</li>
+                  <li>¿Qué barreras deben resolverse antes de esperar mayor adopción?</li>
+                </ul>
+              </div>
+              <div class="aq-block">
+                <div class="aq-label ent">💬 Entrevista</div>
+                <ul class="aq-list">
+                  <li>¿Quién en tu hogar se encarga de pagar los servicios?</li>
+                  <li>¿Con qué frecuencia usás PREX y para qué?</li>
+                  <li>¿Qué aprendizajes de quienes ya usan PDS podría aplicarse para activar nuevos usuarios?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
     </div>
   </section>
 
@@ -862,98 +1252,6 @@
     </div>
   </section>
 
-  <hr class="divider" />
-
-  <!-- PREGUNTAS DE INVESTIGACIÓN -->
-  <section id="preguntas">
-    <div class="section-label">Research questions</div>
-    <h2 class="section-title">Preguntas de investigación</h2>
-    <p class="section-desc">
-      Organizadas por eje temático para cubrir cada hipótesis. Hacé clic en las categorías para explorarlas.
-    </p>
-    <div class="questions-tabs">
-      <button class="tab-btn active" onclick="showTab('awareness')">Awareness</button>
-      <button class="tab-btn" onclick="showTab('valor')">Propuesta de valor</button>
-      <button class="tab-btn" onclick="showTab('habitos')">Hábitos</button>
-      <button class="tab-btn" onclick="showTab('ux')">Descubrimiento / UX</button>
-      <button class="tab-btn" onclick="showTab('confianza')">Confianza</button>
-      <button class="tab-btn" onclick="showTab('segmento')">Segmentación</button>
-      <button class="tab-btn" onclick="showTab('activacion')">Activación</button>
-    </div>
-
-    <div id="tab-awareness" class="tab-content active">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Los usuarios conocen la funcionalidad de Pago de Servicios dentro de PREX?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Cómo se enteraron de su existencia?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿En qué momentos recuerdan o consideran usar PREX para pagar servicios?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Con qué funcionalidades asocian principalmente a PREX hoy?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿PDS aparece dentro del mapa mental del usuario cuando piensa en pagar cuentas?</div>
-      </div>
-    </div>
-
-    <div id="tab-valor" class="tab-content">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Qué beneficio esperan los usuarios al pagar servicios desde una app financiera?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué tendría que ofrecer PREX para que el usuario elija pagar servicios desde la app?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Los usuarios perciben algún diferencial frente a bancos, débito automático, Abitab o RedPagos?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué valoran más: rapidez, facilidad, recordatorios, beneficios, historial, seguridad o control?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿La propuesta actual de PDS resulta clara, relevante y suficientemente atractiva?</div>
-      </div>
-    </div>
-
-    <div id="tab-habitos" class="tab-content">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Dónde pagan actualmente sus servicios los usuarios?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Por qué usan esos canales?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué servicios pagan de forma manual y cuáles tienen automatizados?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué tendría que pasar para que cambien su canal habitual de pago?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Existen momentos específicos del mes donde están más predispuestos a pagar servicios?</div>
-      </div>
-    </div>
-
-    <div id="tab-ux" class="tab-content">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Los usuarios encuentran fácilmente la funcionalidad dentro de la app?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿El acceso a PDS resulta visible y comprensible?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué entienden los usuarios al ver la funcionalidad por primera vez?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Hay fricciones en el flujo de búsqueda, selección, pago o confirmación?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿En qué paso abandonan o dudan?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿La comunicación dentro del flujo es clara y genera seguridad?</div>
-      </div>
-    </div>
-
-    <div id="tab-confianza" class="tab-content">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Qué nivel de confianza tienen los usuarios para pagar servicios desde PREX?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué dudas o miedos aparecen al momento de pagar una cuenta?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué tipo de confirmación necesitan para sentirse tranquilos?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Les preocupa que el pago no se procese, se demore o no quede registrado?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué elementos de la experiencia aumentan o reducen la sensación de control?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué rol juega el soporte o la posibilidad de reclamar ante un problema?</div>
-      </div>
-    </div>
-
-    <div id="tab-segmento" class="tab-content">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Qué perfiles de usuarios tienen mayor necesidad o predisposición a pagar servicios desde PREX?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué segmentos probablemente no tengan necesidad real de usar PDS?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Existen diferencias por edad, frecuencia de uso, saldo promedio, uso de tarjeta o cambio de moneda?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Los usuarios que ya usan intensivamente PREX tienen más probabilidad de adoptar PDS?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿El objetivo de adopción debería trabajarse sobre todos los MAUs o sobre segmentos con mayor oportunidad?</div>
-      </div>
-    </div>
-
-    <div id="tab-activacion" class="tab-content">
-      <div class="q-list">
-        <div class="q-item"><div class="q-icon">?</div>¿Qué momento sería más adecuado para comunicar o activar PDS?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué trigger podría incentivar el primer uso?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué incentivo o mensaje podría aumentar la prueba inicial?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué barreras deben resolverse antes de esperar mayor adopción?</div>
-        <div class="q-item"><div class="q-icon">?</div>¿Qué aprendizajes de usuarios actuales de PDS pueden aplicarse para activar nuevos usuarios?</div>
-      </div>
-    </div>
-  </section>
-
   <!-- CRONOGRAMA -->
   <div id="cronograma">
     <div class="inner">
@@ -1047,11 +1345,9 @@
   </footer>
 
   <script>
-    function showTab(id) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      event.target.classList.add('active');
+    function toggleAcc(btn) {
+      const item = btn.closest('.acc-item');
+      item.classList.toggle('open');
     }
   </script>
 
